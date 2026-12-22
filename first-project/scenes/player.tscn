@@ -290,12 +290,14 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tuyoq"]
-size = Vector2(13, 18.333334)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4ra3w"]
+radius = 3.166667
+height = 15.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1423596710]
 z_index = 5
 scale = Vector2(3, 3)
+collision_layer = 2
 script = ExtResource("1_g2els")
 
 [node name="Animated_IDLE2D" type="AnimatedSprite2D" parent="." unique_id=1793448215]
@@ -305,4 +307,4 @@ autoplay = "IDLE"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=554092495]
 position = Vector2(-0.5000001, 3.1666667)
-shape = SubResource("RectangleShape2D_tuyoq")
+shape = SubResource("CapsuleShape2D_4ra3w")
