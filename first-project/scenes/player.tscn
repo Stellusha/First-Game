@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dlkfh5fpd4uu4"]
 
 [ext_resource type="Texture2D" uid="uid://cpevertnq4gsb" path="res://assets/brackeys_platformer_assets/brackeys_platformer_assets/sprites/knight.png" id="1_3vyb7"]
-[ext_resource type="Script" uid="uid://i6p5wb85rbmp" path="res://scenes/player.gd" id="1_g2els"]
+[ext_resource type="Script" uid="uid://i6p5wb85rbmp" path="res://scripts/player.gd" id="1_g2els"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bj30b"]
 atlas = ExtResource("1_3vyb7")
@@ -291,16 +291,18 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tuyoq"]
+size = Vector2(13, 18.333334)
 
 [node name="Player" type="CharacterBody2D" unique_id=1423596710]
+z_index = 5
 scale = Vector2(3, 3)
 script = ExtResource("1_g2els")
 
 [node name="Animated_IDLE2D" type="AnimatedSprite2D" parent="." unique_id=1793448215]
 sprite_frames = SubResource("SpriteFrames_8cj0n")
-animation = &"DEAD"
-frame = 1
-frame_progress = 0.6464751
+animation = &"IDLE"
+autoplay = "IDLE"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=554092495]
+position = Vector2(-0.5000001, 3.1666667)
 shape = SubResource("RectangleShape2D_tuyoq")
