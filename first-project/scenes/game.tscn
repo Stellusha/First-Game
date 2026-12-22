@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://b400r5m5488ca"]
 
+[ext_resource type="Script" uid="uid://c8nnnwunjviiw" path="res://scripts/game_manager.gd" id="1_gee14"]
 [ext_resource type="PackedScene" uid="uid://dlkfh5fpd4uu4" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://bpwk5ro2v3ud0" path="res://scenes/kill_zone.tscn" id="2_iywne"]
 [ext_resource type="Texture2D" uid="uid://cqjv57yllogq8" path="res://assets/brackeys_platformer_assets/brackeys_platformer_assets/sprites/world_tileset.png" id="2_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://byxsmndnoxyts" path="res://scenes/platform.tscn" id="3_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://cuyj0wsjtwcsh" path="res://scenes/Coin.tscn" id="4_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://bxervt6wax4cn" path="res://scenes/enemy.tscn" id="6_p57ef"]
+[ext_resource type="FontFile" uid="uid://bbxyx5uw4ft1q" path="res://assets/brackeys_platformer_assets/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="7_u5sy4"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_5csqv"]
 distance = -59.0
@@ -184,10 +186,10 @@ tracks/0/path = NodePath(".:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.0333333),
+"times": PackedFloat32Array(0, 1.0666667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(675, -36), Vector2(812, -36)]
+"values": [Vector2(4, 289), Vector2(98, 289)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -196,10 +198,10 @@ tracks/1/path = NodePath("../Platform2:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 1.0333333),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(93, 292)]
+"values": [Vector2(2.0000076, 294), Vector2(93, 292)]
 }
 
 [sub_resource type="Animation" id="Animation_lbhrr"]
@@ -227,8 +229,20 @@ _data = {
 [node name="Game" type="Node2D" unique_id=1601270020]
 position = Vector2(-48, 24)
 
+[node name="GameManager" type="Node" parent="." unique_id=465453795]
+unique_name_in_owner = true
+script = ExtResource("1_gee14")
+
+[node name="Score_label" type="Label" parent="GameManager" unique_id=835322737]
+offset_left = 321.0
+offset_top = -193.0
+offset_right = 487.0
+offset_bottom = -170.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+text = "You collected X coins!"
+
 [node name="Player" parent="." unique_id=1423596710 instance=ExtResource("1_uwrxv")]
-position = Vector2(-5, -11)
+position = Vector2(-17, -3)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1610950133]
 position = Vector2(21, 0.33333325)
@@ -285,15 +299,11 @@ position = Vector2(-344, 56)
 scale = Vector2(3, 3)
 
 [node name="Platform2" parent="Platforms" unique_id=1226470434 instance=ExtResource("3_lnu2h")]
-position = Vector2(93, 292)
+position = Vector2(2.0000076, 294)
 scale = Vector2(3, 3)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Platforms/Platform2" unique_id=159833736]
-libraries/ = SubResource("AnimationLibrary_iywne")
-autoplay = &"move"
-
 [node name="Platform 3" parent="Platforms" unique_id=2127059606 instance=ExtResource("3_lnu2h")]
-position = Vector2(675, -36)
+position = Vector2(4, 289)
 scale = Vector2(3, 3)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Platforms/Platform 3" unique_id=1280338697]
@@ -305,3 +315,14 @@ autoplay = &"move"
 [node name="Enemy" parent="." unique_id=1242846797 instance=ExtResource("6_p57ef")]
 position = Vector2(409, 296)
 scale = Vector2(3, 3)
+
+[node name="Labels" type="Node" parent="." unique_id=444775839]
+
+[node name="Label" type="Label" parent="Labels" unique_id=1558136634]
+offset_left = -169.0
+offset_top = -88.0
+offset_right = 3.0
+offset_bottom = -65.0
+theme_override_fonts/font = ExtResource("7_u5sy4")
+theme_override_font_sizes/font_size = 16
+text = "Space to jump"
