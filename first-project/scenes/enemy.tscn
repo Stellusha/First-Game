@@ -107,13 +107,14 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s1ycm"]
-size = Vector2(10, 12)
+size = Vector2(16, 20)
 
 [node name="Enemy" type="Node2D" unique_id=1242846797]
 script = ExtResource("1_4ra3w")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2056544095]
 position = Vector2(0, -6)
+scale = Vector2(1.7, 1.7)
 sprite_frames = SubResource("SpriteFrames_iywne")
 animation = &"IDLE"
 autoplay = "IDLE"
@@ -122,6 +123,7 @@ flip_h = true
 [node name="KillZone" parent="." unique_id=16932901 instance=ExtResource("2_4ra3w")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone" unique_id=69050707]
+position = Vector2(0, 4)
 shape = SubResource("RectangleShape2D_s1ycm")
 
 [node name="RayCastRight" type="RayCast2D" parent="KillZone" unique_id=1512515504]

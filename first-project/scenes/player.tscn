@@ -314,9 +314,11 @@ script = ExtResource("1_g2els")
 
 [node name="Animated_IDLE2D" type="AnimatedSprite2D" parent="." unique_id=1793448215]
 sprite_frames = SubResource("SpriteFrames_8cj0n")
-animation = &"JUMP"
+animation = &"HIT"
 autoplay = "IDLE"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=554092495]
 position = Vector2(-0.6666667, 5)
 shape = SubResource("CapsuleShape2D_4ra3w")
+
+[node name="Timer" type="Timer" parent="." unique_id=1200837564]
