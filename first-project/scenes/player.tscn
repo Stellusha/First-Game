@@ -304,7 +304,7 @@ animations = [{
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4ra3w"]
 radius = 3.166667
-height = 15.0
+height = 13.333334
 
 [node name="Player" type="CharacterBody2D" unique_id=1423596710]
 z_index = 5
@@ -318,5 +318,5 @@ animation = &"JUMP"
 autoplay = "IDLE"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=554092495]
-position = Vector2(-0.5000001, 3.1666667)
+position = Vector2(-0.6666667, 5)
 shape = SubResource("CapsuleShape2D_4ra3w")
