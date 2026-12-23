@@ -1,11 +1,29 @@
 extends StaticBody2D
 
+@onready var sprite_2d: Sprite2D = $Sprite2D
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+var is_used := false
+
+@onready var coin_spawn: Marker2D = $CoinSpawn
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _on_bottom_detector_body_entered(bosy: Node2D) -> void:
+	if is_used:
+		return
+	if body is CharacterBody2D and body.velocity.y < 0:
+		is_used = true
+		bounce_box()
+		spawn_coin()
+
+func spawn_coin() -> void:
+	if coin_scene == null:
+		return
+		
+	var coin = coin_scene.instantiate()
+	coin.global_position = coin_spawn.global_position
+	get_parent().call_deferred("add_child", coin)
+	
+func bounce_box() -> void:
+	var tween := create_tween()
+	tween.tween_properly(sprite, "position:y", sprite.y -8, 0.08)
+	tween.tween_property(sprite, "position:y", sprite.position.y, 0.08)
