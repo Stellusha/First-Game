@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cpevertnq4gsb" path="res://assets/brackeys_platformer_assets/brackeys_platformer_assets/sprites/knight.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://i6p5wb85rbmp" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="AudioStream" uid="uid://cu84xqboy8t5a" path="res://assets/brackeys_platformer_assets/brackeys_platformer_assets/sounds/jump.wav" id="3_qhqgy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bj30b"]
 atlas = ExtResource("1_3vyb7")
@@ -322,3 +323,9 @@ position = Vector2(-0.6666667, 5)
 shape = SubResource("CapsuleShape2D_4ra3w")
 
 [node name="Timer" type="Timer" parent="." unique_id=1200837564]
+
+[node name="Jump" type="AudioStreamPlayer2D" parent="." unique_id=1717343873]
+stream = ExtResource("3_qhqgy")
+volume_db = -2.995
+
+[node name="Hurt" type="AudioStreamPlayer2D" parent="." unique_id=1244159460]

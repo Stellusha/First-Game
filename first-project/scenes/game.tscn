@@ -265,18 +265,6 @@ _data = {
 [node name="Game" type="Node2D" unique_id=1601270020]
 position = Vector2(-48, 24)
 
-[node name="GameManager" type="Node" parent="." unique_id=465453795]
-unique_name_in_owner = true
-script = ExtResource("1_gee14")
-
-[node name="Score_label" type="Label" parent="GameManager" unique_id=835322737]
-offset_left = 321.0
-offset_top = -193.0
-offset_right = 487.0
-offset_bottom = -170.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-text = "You collected X coins!"
-
 [node name="Player" parent="." unique_id=1423596710 instance=ExtResource("1_uwrxv")]
 position = Vector2(-17, -3)
 
@@ -288,6 +276,18 @@ limit_top = -9999940
 limit_right = 10000121
 limit_bottom = 490
 position_smoothing_enabled = true
+
+[node name="GameManager" type="Node" parent="Player" unique_id=465453795]
+unique_name_in_owner = true
+script = ExtResource("1_gee14")
+
+[node name="Score_label" type="Label" parent="Player/GameManager" unique_id=835322737]
+offset_left = 321.0
+offset_top = -193.0
+offset_right = 487.0
+offset_bottom = -170.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+text = "You collected X coins!"
 
 [node name="KillZone" parent="." unique_id=16932901 instance=ExtResource("2_iywne")]
 position = Vector2(81, 468)

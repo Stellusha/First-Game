@@ -1,5 +1,5 @@
 extends Node
-#iskam: add music enemy na zemqta, enemi da se bie, mozhe bi oshte edno nivo, kill zone
+#iskam: add music, enemy na zemqta, enemi da se bie, mozhe bi oshte edno nivo, kill zone, fix score
 #nivo se minava kato se syberat 6 parichki, ot kutiqta da izliza parichka, da se kachvash po stylba
 var score = 0
 

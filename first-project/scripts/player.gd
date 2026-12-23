@@ -4,6 +4,8 @@ extends CharacterBody2D
 const SPEED = 310.0
 const JUMP_VELOCITY = -400.0
 const DASH_SPEED = 610.0
+@onready var hurt: AudioStreamPlayer2D = $Hurt
+@onready var jump: AudioStreamPlayer2D = $Jump
 
 @export var max_health: int = 3
 var health: int
@@ -35,6 +37,7 @@ func _physics_process(delta: float) -> void:
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+		jump.play()
 
 #	Dash
 	if Input.is_action_just_pressed("dash") and not is_rolling:
@@ -66,6 +69,7 @@ func _physics_process(delta: float) -> void:
 				animated_sprite.play("RUN")
 		else:
 			animated_sprite.play("JUMP")
+			
 	move_and_slide()
 	
 	
@@ -82,6 +86,7 @@ func take_damage(amount: int = 1) -> void:
 	else:
 		is_hurt = true
 		animated_sprite.play("HIT")
+		hurt.play()
 		await get_tree().create_timer(0.3).timeout
 		is_hurt = false
 

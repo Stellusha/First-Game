@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cori5by6spbvl"]
+
+[ext_resource type="Texture2D" uid="uid://cqjv57yllogq8" path="res://assets/brackeys_platformer_assets/brackeys_platformer_assets/sprites/world_tileset.png" id="1_jgoh1"]
+[ext_resource type="Script" uid="uid://4mhysme2lev7" path="res://scripts/coin_box.gd" id="1_x444o"]
+
+[sub_resource type="GDScript" id="GDScript_jgoh1"]
+script/source = "extends Sprite2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x444o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yb6qn"]
+
+[node name="CoinBox" type="StaticBody2D" unique_id=239510246]
+script = ExtResource("1_x444o")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1571847358]
+position = Vector2(-1, 1.9073486e-06)
+scale = Vector2(1.328125, 1.171875)
+texture = ExtResource("1_jgoh1")
+script = SubResource("GDScript_jgoh1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=415031674]
+shape = SubResource("RectangleShape2D_x444o")
+
+[node name="BottomDetector" type="Area2D" parent="." unique_id=558824030]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomDetector" unique_id=605223517]
+shape = SubResource("RectangleShape2D_yb6qn")
+
+[node name="CoinSpawn" type="Marker2D" parent="." unique_id=1116593473]
