@@ -106,7 +106,7 @@ func set_on_ladder(value: bool) -> void:
 		ladder_count += 1
 	else:
 		ladder_count = max(0, ladder_count - 1)
-	
+
 	on_ladder = ladder_count > 0
 	if not on_ladder:
 		is_climbing = false
