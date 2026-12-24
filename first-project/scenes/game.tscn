@@ -14,7 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://cori5by6spbvl" path="res://scenes/coin_box.tscn" id="12_dinhu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gee14"]
-size = Vector2(2000000, 30)
+size = Vector2(2000000, 200)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
 texture = ExtResource("2_yqjtg")
@@ -299,7 +299,7 @@ position = Vector2(81, 468)
 scale = Vector2(100000000, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone" unique_id=1893357957]
-position = Vector2(-1.0000001e-07, -1)
+position = Vector2(-3.3000003e-07, 97)
 scale = Vector2(400000, 1)
 shape = SubResource("RectangleShape2D_gee14")
 
@@ -328,9 +328,6 @@ position = Vector2(-937, -191)
 
 [node name="Coin5" parent="Coins" unique_id=427816213 instance=ExtResource("4_lbhrr")]
 position = Vector2(784, -258)
-
-[node name="Coin6" parent="Coins" unique_id=1168767263 instance=ExtResource("4_lbhrr")]
-position = Vector2(-366, 106)
 
 [node name="Platforms" type="Node" parent="." unique_id=19232417]
 script = SubResource("GDScript_gee14")
