@@ -67,7 +67,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_nenq2")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"DAMAGE",
 "speed": 5.0
 }, {
@@ -119,11 +119,12 @@ script = ExtResource("1_4ra3w")
 position = Vector2(0, -6)
 scale = Vector2(1.7, 1.7)
 sprite_frames = SubResource("SpriteFrames_iywne")
-animation = &"IDLE"
+animation = &"DAMAGE"
 autoplay = "IDLE"
 flip_h = true
 
 [node name="KillZone" parent="." unique_id=16932901 instance=ExtResource("2_4ra3w")]
+script = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone" unique_id=69050707]
 position = Vector2(0, 4)

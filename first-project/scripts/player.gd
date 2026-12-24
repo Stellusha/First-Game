@@ -8,7 +8,7 @@ const CLIMB_SPEED = 180.0
 @onready var hurt: AudioStreamPlayer2D = $Hurt
 @onready var jump: AudioStreamPlayer2D = $Jump
 
-@export var max_health: int = 3
+@export var max_health: int = 100
 var health: int
 var ladder_count := 0
 var on_ladder := false
@@ -115,7 +115,7 @@ func take_damage(amount: int = 1) -> void:
 	if is_dead or is_hurt:
 		return
 		
-	health -= amount
+	health = max(0, health - amount)
 	var game_manager = get_tree().get_first_node_in_group("game_manager")
 	if game_manager:
 		game_manager.update_health(health)
@@ -131,7 +131,11 @@ func take_damage(amount: int = 1) -> void:
 		is_hurt = false
 
 func die() -> void:
+	if is_dead:
+		return
 	is_dead = true
 	is_hurt = false
 	is_rolling = false
 	animated_sprite.play("DEAD")
+	await get_tree().create_timer(0.6).timeout
+	get_tree().reload_current_scene()

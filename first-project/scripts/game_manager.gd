@@ -5,8 +5,8 @@ var score := 0
 @export var coins_to_win := 6
 @export var next_level: PackedScene
 
-@onready var score_label: Label = $"../../CanvasLayer/Score"
-@onready var health_bar: ProgressBar = $"../../CanvasLayer/HealthBar"
+@onready var health_bar: ProgressBar = $CanvasLayer/HealthBar
+@onready var score_label: Label = $CanvasLayer/Score
 
 
 func _ready() -> void:
@@ -20,8 +20,10 @@ func add_point():
 		get_tree().call_deferred("change_scene_to_packed", next_level)
 
 func set_max_health(max_hp: int) -> void:
-	health_bar.max_value = max_hp
-	health_bar.value = max_hp
+	if health_bar:
+		health_bar.max_value = max_hp
+		health_bar.value = max_hp
 	
 func update_health(current_hp: int) -> void:
-	health_bar.value = current_hp
+	if health_bar:
+		health_bar.value = current_hp
