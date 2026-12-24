@@ -125,8 +125,12 @@ func take_damage(amount: int = 1) -> void:
 		die()
 	else:
 		is_hurt = true
-		animated_sprite.play("HIT")
 		hurt.play()
+		animated_sprite.stop()
+		#if animated_sprite.sprite_frames.has_animation("HIT"):
+		animated_sprite.play("HIT")
+		#else:
+		print("animation", animated_sprite.animation, "frames", animated_sprite.sprite_frames.get_frame_count("HIT"), "FPS", animated_sprite.sprite_frames.get_animation_speed("HIT"))
 		await get_tree().create_timer(0.3).timeout
 		is_hurt = false
 

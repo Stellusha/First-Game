@@ -171,7 +171,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_t4otl")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"DEAD",
 "speed": 5.0
 }, {
@@ -191,9 +191,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_y4r1p")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"HIT",
-"speed": 5.0
+"speed": 15.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -216,7 +216,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_j2b1d")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"JUMP",
 "speed": 5.0
 }, {
@@ -247,7 +247,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"ROLL",
-"speed": 35.0
+"speed": 30.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -298,7 +298,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_md1ol")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"RUN",
 "speed": 10.0
 }]
@@ -315,7 +315,7 @@ script = ExtResource("1_g2els")
 
 [node name="Animated_IDLE2D" type="AnimatedSprite2D" parent="." unique_id=1793448215]
 sprite_frames = SubResource("SpriteFrames_8cj0n")
-animation = &"ROLL"
+animation = &"HIT"
 autoplay = "IDLE"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=554092495]
