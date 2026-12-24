@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 
 const SPEED = 310.0
-const JUMP_VELOCITY = -500.0
+const JUMP_VELOCITY = -550.0
 const DASH_SPEED = 610.0
 const CLIMB_SPEED = 180.0
 @onready var hurt: AudioStreamPlayer2D = $Hurt
@@ -10,7 +10,7 @@ const CLIMB_SPEED = 180.0
 
 @export var max_health: int = 3
 var health: int
-
+var ladder_count := 0
 var on_ladder := false
 var is_climbing := false
 var is_rolling := false
@@ -101,6 +101,15 @@ func _on_animation_finished() -> void:
 	if animated_sprite.animation == "ROLL":
 		is_rolling = false
 	
+func set_on_ladder(value: bool) -> void:
+	if value:
+		ladder_count += 1
+	else:
+		ladder_count = max(0, ladder_count - 1)
+	
+	on_ladder = ladder_count > 0
+	if not on_ladder:
+		is_climbing = false
 	
 func take_damage(amount: int = 1) -> void:
 	if is_dead or is_hurt:
