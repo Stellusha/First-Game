@@ -13,16 +13,14 @@ var health: int
 var is_rolling := false
 var is_hurt := false
 var is_dead := false
+var dash_dir := 1.0
 
 @onready var animated_sprite = $Animated_IDLE2D
-@onready var dash_timer: Timer = $Timer
 
 func _ready() -> void:
 	health = max_health
-	dash_timer.one_shot = true
-	if not dash_timer.timeout.is_connected(_on_timer_timeout):
-		dash_timer.timeout.connect(_on_timer_timeout)
-	
+	if not animated_sprite.animation_finished.is_connected(_on_animation_finished):
+		animated_sprite.animation_finished.connect(_on_animation_finished)
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -38,19 +36,18 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 		jump.play()
-
+		
+	var direction := Input.get_axis("move_left", "move_right")
+	
 #	Dash
 	if Input.is_action_just_pressed("dash") and not is_rolling:
 		is_rolling = true
-		dash_timer.start()
-
-	# Get the input direction and handle the movement/deceleration.
-	var direction := Input.get_axis("move_left", "move_right")
-	
-	if is_rolling:
-		var dash_dir := -1.0 if animated_sprite.flip_h else 1.0
-		velocity.x = dash_dir * DASH_SPEED
+		dash_dir = sign(direction) if direction != 0 else (-1.0 if animated_sprite.flip_h else 1.0)
+		animated_sprite.flip_h = dash_dir < 0
 		animated_sprite.play("ROLL")
+
+	if is_rolling:
+		velocity.x = dash_dir * DASH_SPEED
 	else:
 		if direction:
 			velocity.x = direction * SPEED
@@ -72,6 +69,10 @@ func _physics_process(delta: float) -> void:
 			
 	move_and_slide()
 	
+func _on_animation_finished() -> void:
+	if animated_sprite.animation == "ROLL":
+		is_rolling = false
+	
 	
 func take_damage(amount: int = 1) -> void:
 	if is_dead or is_hurt:
@@ -79,7 +80,6 @@ func take_damage(amount: int = 1) -> void:
 		
 	health -= amount
 	is_rolling = false
-	dash_timer.stop()
 	
 	if health <=0:
 		die()
@@ -95,6 +95,3 @@ func die() -> void:
 	is_hurt = false
 	is_rolling = false
 	animated_sprite.play("DEAD")
-
-func _on_timer_timeout() -> void:
-	is_rolling = false

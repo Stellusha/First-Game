@@ -245,9 +245,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_fulsm")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"ROLL",
-"speed": 5.0
+"speed": 30.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -315,7 +315,7 @@ script = ExtResource("1_g2els")
 
 [node name="Animated_IDLE2D" type="AnimatedSprite2D" parent="." unique_id=1793448215]
 sprite_frames = SubResource("SpriteFrames_8cj0n")
-animation = &"HIT"
+animation = &"ROLL"
 autoplay = "IDLE"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=554092495]
