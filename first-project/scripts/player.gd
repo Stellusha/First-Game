@@ -2,14 +2,17 @@ extends CharacterBody2D
 
 
 const SPEED = 310.0
-const JUMP_VELOCITY = -400.0
+const JUMP_VELOCITY = -500.0
 const DASH_SPEED = 610.0
+const CLIMB_SPEED = 180.0
 @onready var hurt: AudioStreamPlayer2D = $Hurt
 @onready var jump: AudioStreamPlayer2D = $Jump
 
 @export var max_health: int = 3
 var health: int
 
+var on_ladder := false
+var is_climbing := false
 var is_rolling := false
 var is_hurt := false
 var is_dead := false
@@ -31,6 +34,8 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 	if is_dead or is_hurt:
+		if not is_on_floor():
+			velocity += get_gravity() * delta
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		move_and_slide()
 		return
@@ -41,6 +46,26 @@ func _physics_process(delta: float) -> void:
 		jump.play()
 		
 	var direction := Input.get_axis("move_left", "move_right")
+	var vertical := Input.get_axis("move_up", "move_down")
+	
+#	Climb
+	if on_ladder and vertical != 0:
+		is_climbing = true
+		is_rolling = false
+		
+	if is_climbing:
+		velocity.y = vertical * CLIMB_SPEED
+		velocity.x = direction * (SPEED * 0.5)
+		
+		if Input.is_action_just_pressed("jump"):
+			is_climbing = false
+			velocity.y = JUMP_VELOCITY
+			jump.play()
+		move_and_slide()
+		return
+		
+	if not is_on_floor():
+		velocity += get_gravity() * delta
 	
 #	Dash
 	if Input.is_action_just_pressed("dash") and not is_rolling:
@@ -71,7 +96,7 @@ func _physics_process(delta: float) -> void:
 			animated_sprite.play("JUMP")
 			
 	move_and_slide()
-	
+
 func _on_animation_finished() -> void:
 	if animated_sprite.animation == "ROLL":
 		is_rolling = false

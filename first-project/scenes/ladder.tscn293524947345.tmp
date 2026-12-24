@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dm4pf2ofeopys"]
+
+[ext_resource type="Texture2D" uid="uid://cqjv57yllogq8" path="res://assets/brackeys_platformer_assets/brackeys_platformer_assets/sprites/world_tileset.png" id="1_xb1tl"]
+[ext_resource type="Script" uid="uid://d4lps8uv5p057" path="res://scripts/ladder.gd" id="2_ku54x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_027jo"]
+size = Vector2(14, 12)
+
+[sub_resource type="GDScript" id="GDScript_xb1tl"]
+script/source = "extends CollisionShape2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	body_entered.connect(_on_body_entered)
+	body_exited.connect(on_body_exited)
+	
+func _on_body_entered(body: Node2D) -> void:
+	if body.has_method(\"set_on_ladder\"):
+		body.set_on_ladder(true)
+		
+func _on_body_exited(body: Node2D) -> void:
+	if body.has_method(\"set_on_ladder\"):
+		body.set_on_ladder(false)
+"
+
+[node name="Ladder" type="Node2D" unique_id=579260493]
+script = ExtResource("2_ku54x")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1690274689]
+texture = ExtResource("1_xb1tl")
+region_enabled = true
+region_rect = Rect2(145, 52, 14, 12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=700971282]
+shape = SubResource("RectangleShape2D_027jo")
+script = SubResource("GDScript_xb1tl")

@@ -247,7 +247,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"ROLL",
-"speed": 30.0
+"speed": 35.0
 }, {
 "frames": [{
 "duration": 1.0,
