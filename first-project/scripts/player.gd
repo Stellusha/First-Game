@@ -126,7 +126,7 @@ func take_damage(amount: int = 1) -> void:
 	else:
 		is_hurt = true
 		hurt.play()
-		animated_sprite.stop()
+		#animated_sprite.stop()
 		#if animated_sprite.sprite_frames.has_animation("HIT"):
 		animated_sprite.play("HIT")
 		#else:
