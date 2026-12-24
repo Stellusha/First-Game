@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cqjv57yllogq8" path="res://assets/brackeys_platformer_assets/brackeys_platformer_assets/sprites/world_tileset.png" id="1_jgoh1"]
 [ext_resource type="Script" uid="uid://4mhysme2lev7" path="res://scripts/coin_box.gd" id="1_x444o"]
+[ext_resource type="PackedScene" uid="uid://cuyj0wsjtwcsh" path="res://scenes/Coin.tscn" id="2_yb6qn"]
 
 [sub_resource type="GDScript" id="GDScript_jgoh1"]
 script/source = "extends Sprite2D
@@ -21,12 +22,13 @@ func _process(delta: float) -> void:
 size = Vector2(14, 14)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yb6qn"]
+size = Vector2(48, 20)
 
 [node name="CoinBox" type="StaticBody2D" unique_id=239510246]
 script = ExtResource("1_x444o")
+coin_scene = ExtResource("2_yb6qn")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1571847358]
-position = Vector2(0, 2.3841858e-07)
 scale = Vector2(3, 3)
 texture = ExtResource("1_jgoh1")
 region_enabled = true
@@ -34,12 +36,15 @@ region_rect = Rect2(0, 32, 16, 16)
 script = SubResource("GDScript_jgoh1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=415031674]
+position = Vector2(1, 5)
 scale = Vector2(3, 3)
 shape = SubResource("RectangleShape2D_x444o")
 
 [node name="BottomDetector" type="Area2D" parent="." unique_id=558824030]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BottomDetector" unique_id=605223517]
+position = Vector2(0, 16)
 shape = SubResource("RectangleShape2D_yb6qn")
 
 [node name="CoinSpawn" type="Marker2D" parent="." unique_id=1116593473]
+position = Vector2(0, -38)

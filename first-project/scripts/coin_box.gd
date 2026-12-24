@@ -11,18 +11,19 @@ var is_used := false
 func _on_bottom_detector_body_entered(body: Node2D) -> void:
 	if is_used:
 		return
-	if body is CharacterBody2D and body.velocity.y < 0:
+	if body is CharacterBody2D:
 		is_used = true
 		bounce_box()
 		spawn_coin()
 
 func spawn_coin() -> void:
 	if coin_scene == null:
+		print("not work")
 		return
 		
 	var coin = coin_scene.instantiate()
-	coin.global_position = coin_spawn.global_position
 	get_parent().call_deferred("add_child", coin)
+	coin.set_deferred("global_position", coin_spawn.global_position)
 	
 func bounce_box() -> void:
 	var tween := create_tween()

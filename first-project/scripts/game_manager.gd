@@ -1,6 +1,6 @@
 extends Node
 #iskam: add music, enemi da se bie, mozhe bi oshte edno nivo, kill zone, fix score
-#nivo se minava kato se syberat 6 parichki, ot kutiqta da izliza parichka, da se kachvash po stylba
+#ot kutiqta da izliza parichka
 var score := 0
 @export var coins_to_win := 6
 @export var next_level: PackedScene
