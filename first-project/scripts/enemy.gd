@@ -4,9 +4,14 @@ const SPEED = 60
 
 var direction = 1
 
+@onready var kill_zone: Area2D = $"../KillZone"
 @onready var ray_cast_right = $KillZone/RayCastRight
 @onready var ray_cast_left = $KillZone/RayCastLeft
 @onready var animated_sprite = $AnimatedSprite2D
+
+func _ready() -> void:
+	if not kill_zone.body_entered.is_connected(_on_kill_zone_body_entered):
+		kill_zone.body_entered.connect(_on_kill_zone_body_entered)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
@@ -18,3 +23,6 @@ func _process(delta):
 		animated_sprite.flip_h = false
 	position.x += direction * SPEED * delta
 	
+func _on_kill_zone_body_entered(body: Node2D) -> void:
+	if body.has_method("take_damage"):
+		body.take_damage(1)

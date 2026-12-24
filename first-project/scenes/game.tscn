@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cuyj0wsjtwcsh" path="res://scenes/Coin.tscn" id="4_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://bxervt6wax4cn" path="res://scenes/enemy.tscn" id="6_p57ef"]
 [ext_resource type="FontFile" uid="uid://bbxyx5uw4ft1q" path="res://assets/brackeys_platformer_assets/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="7_u5sy4"]
+[ext_resource type="FontFile" uid="uid://cw8esyab6qnf6" path="res://assets/brackeys_platformer_assets/brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf" id="9_0tnpc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gee14"]
 size = Vector2(2000000, 30)
@@ -370,3 +371,20 @@ text = "Space to jump"
 
 [node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=1534667859]
 libraries/ = SubResource("AnimationLibrary_kvuet")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1732466637]
+
+[node name="HealthBar" type="ProgressBar" parent="CanvasLayer" unique_id=1435854647]
+offset_left = -48.0
+offset_top = 24.0
+offset_right = -44.0
+offset_bottom = 51.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+
+[node name="Score" type="Label" parent="CanvasLayer" unique_id=1424487709]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("9_0tnpc")
+theme_override_font_sizes/font_size = 32

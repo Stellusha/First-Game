@@ -19,6 +19,9 @@ var dash_dir := 1.0
 
 func _ready() -> void:
 	health = max_health
+	var game_manager = get_tree().get_first_node_in_group("game_manager")
+	if game_manager:
+		game_manager.set_max_health(max_health)
 	if not animated_sprite.animation_finished.is_connected(_on_animation_finished):
 		animated_sprite.animation_finished.connect(_on_animation_finished)
 
@@ -79,6 +82,9 @@ func take_damage(amount: int = 1) -> void:
 		return
 		
 	health -= amount
+	var game_manager = get_tree().get_first_node_in_group("game_manager")
+	if game_manager:
+		game_manager.update_health(health)
 	is_rolling = false
 	
 	if health <=0:
