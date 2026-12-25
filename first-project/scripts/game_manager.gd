@@ -10,11 +10,12 @@ var score := 0
 
 func _ready() -> void:
 	add_to_group("game_manager")
-	score_label.text = "Coins: 0"
+	score_label.text = "Coins remaining: " + str(coins_to_win)
 
 func add_point():
 	score += 1
-	score_label.text = "You collected " + str(score)
+	#score_label.text = "Coins " + str(score)
+	score_label.text = "Coins remaining:" + str(coins_to_win - score)
 	if score >= coins_to_win and next_level != null:
 		get_tree().call_deferred("change_scene_to_packed", next_level)
 
