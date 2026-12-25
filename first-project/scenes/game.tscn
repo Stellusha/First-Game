@@ -324,7 +324,6 @@ theme_override_font_sizes/font_size = 32
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Player/GameManager" unique_id=416625491]
 stream = SubResource("AudioStreamMP3_yyq5b")
 autoplay = true
-stream_paused = true
 parameters/looping = true
 
 [node name="KillZone" parent="." unique_id=16932901 instance=ExtResource("2_iywne")]
