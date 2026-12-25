@@ -1,5 +1,5 @@
 ## Description
-  This is my first game. In it you need to get the coins in the two levels.
+  This is my first game. It's a platform 2D game and you(the knight) need to get the coins in the two levels without dying.
 
 ## Controls
 
