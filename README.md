@@ -3,17 +3,12 @@
 
 ## Controls
 
-UP    |          W       PgUp
-      |------------------------------------
-DOWN  |          S       PgDn
-      |------------------------------------
-LEFT  |        A       Left arrow 
-      |------------------------------------
-RIGH  |        D       Right arrow
-      |------------------------------------
-DASH  |               SHIFT
-      |------------------------------------
-JUMP  |               SPACE
+UP    -  W       PgUp
+DOWN  -  S       PgDn
+LEFT  -  A       Left arrow 
+RIGH  -  D       Right arrow
+DASH  -  SHIFT
+JUMP  -  SPACE
 
 ## Run
 https://stellusha.itch.io/first-game-platform-game
